@@ -13,31 +13,38 @@ class Updatetask extends StatelessWidget {
     
     
     final objectprovider=context.read<Providertodo>();
-    return Container(
-      padding: EdgeInsets.all(30),
-      child: Column(
-        children: [
-          Text("Update", style: TextStyle(color: Colors.teal,fontSize: 50),),
-
-          TextFormField(
-            decoration: InputDecoration(),
-            controller: titlecontroler,
-            validator: (value) {
-              if (value==null || value.isEmpty){
-                return "plese enter data";
-              }
-            },
+    return Scaffold(
+      body: Container(
+           padding: EdgeInsets.all(30),
+        child:Form (
+          key: keyy,
+       
+          child: Column(
+            children: [
+              Text("Update", style: TextStyle(color: Colors.teal,fontSize: 50),),
+        
+              TextFormField(
+                decoration: InputDecoration(),
+                controller: titlecontroler,
+                validator: (value) {
+                  if (value==null || value.isEmpty){
+                    return "plese enter data";
+                  }
+                  return null;
+                },
+              ),
+              ElevatedButton(onPressed: () async {
+                if (keyy.currentState!.validate()){
+                 await objectprovider.update(title:titlecontroler.text , id: id);
+                  Navigator.pop(context);
+                  
+                }
+        
+              }, child: Text("Update")),
+            ],
+        
           ),
-          ElevatedButton(onPressed: () async {
-            if (keyy.currentState!.validate()){
-             await objectprovider.update(title:titlecontroler.text , id: id);
-              Navigator.pop(context);
-              
-            }
-
-          }, child: Text("Update")),
-        ],
-
+        ),
       ),
     );
   }

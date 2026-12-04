@@ -16,20 +16,20 @@ class Providertodo extends ChangeNotifier {
     await Servestodo.post(title: title);
     await get();
 
-    notifyListeners();
+
   }
 
   Future<void> update({required String title, required int id}) async {
     await Servestodo.update(title: title, id: id);
     await get();
 
-    notifyListeners();
+
   }
 
   Future<void> delet({required int id}) async {
     await Servestodo.delet(id: id);
     await get();
 
-    notifyListeners();
+    
   }
 }

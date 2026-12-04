@@ -12,30 +12,39 @@ class Addtask extends StatelessWidget {
     
     
     final objectprovider=context.read<Providertodo>();
-    return Container(
-      padding: EdgeInsets.all(30),
-      child: Column(
-        children: [
-          Text("Add Task", style: TextStyle(color: Colors.teal,fontSize: 50),),
+    return Scaffold(
+      body: Container(
+         padding: EdgeInsets.all(30),
+        child: Form(
+          key: keyy,
+          
+         
+          child: Column(
+            children: [
+              Text("Add Task", style: TextStyle(color: Colors.teal,fontSize: 50),),
+            
+              TextFormField(
+                decoration: InputDecoration(),
+                controller: titlecontroler,
+                validator: (value) {
+                  if (value==null || value.isEmpty){
+                    return "plese enter data";
+                  }
+                  return null;
+                },
+              ),
+              ElevatedButton(onPressed: () async {
+                if (keyy.currentState!.validate()){
+                  await objectprovider.post(title: titlecontroler.text);
+                     Navigator.pop(context);
+                  
+                }
         
-          TextFormField(
-            decoration: InputDecoration(),
-            controller: titlecontroler,
-            validator: (value) {
-              if (value==null || value.isEmpty){
-                return "plese enter data";
-              }
-            },
+              }, child: Text("add")),
+            ],
+        
           ),
-          ElevatedButton(onPressed: () async {
-            if (keyy.currentState!.validate()){
-              await objectprovider.post(title: titlecontroler.text);
-              
-            }
-
-          }, child: Text("add")),
-        ],
-
+        ),
       ),
     );
   }

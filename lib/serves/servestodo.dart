@@ -6,7 +6,7 @@ class Servestodo {
 
   static  Future<ToDolistModel> getdata() async{
     try{
-      Response response =await dio.get(" https://mytodoapi.runasp.net/api/TodoItems/");
+      Response response =await dio.get("https://mytodoapi.runasp.net/api/TodoItems/");
 
       return ToDolistModel.fromjosin(response.data);
     } on DioException catch(dioerror){
@@ -16,7 +16,7 @@ class Servestodo {
 
   static  Future<void> post({required String title}) async{
     try{
-      Response response =await dio.post(" https://mytodoapi.runasp.net/api/TodoItems/", 
+      Response response =await dio.post("https://mytodoapi.runasp.net/api/TodoItems/", 
       data: {
         "Title":title,
       }
@@ -34,7 +34,7 @@ class Servestodo {
   }
   static  Future<void> update({required String title, required int id}) async{
     try{
-      Response response =await dio.put(" https://mytodoapi.runasp.net/api/TodoItems/${id}", 
+      Response response =await dio.put("https://mytodoapi.runasp.net/api/TodoItems/${id}", 
       data: {
         "Title":title,
       
@@ -53,7 +53,7 @@ class Servestodo {
   }
   static  Future<void> delet({ required int id}) async{
     try{
-      Response response =await dio.put(" https://mytodoapi.runasp.net/api/TodoItems/${id}");
+      Response response =await dio.delete("https://mytodoapi.runasp.net/api/TodoItems/${id}");
     
 
     } on DioException catch(dioerror){
